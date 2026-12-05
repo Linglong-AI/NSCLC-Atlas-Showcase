@@ -1,0 +1,54 @@
+{
+  "note": "Illustrative sample of the NSCLC Atlas study-level schema. Two well-known published trials, values as reported in their primary publications. The full atlas (private) holds 349 main-library studies and 12,476 structured result records in this format.",
+  "studies": [
+    {
+      "study_id": "NCT04027361",
+      "aliases": ["FLAURA2"],
+      "sponsor": "AstraZeneca",
+      "phase": "III",
+      "status": "read_out",
+      "classification": {
+        "treatment_setting": "advanced_metastatic",
+        "treatment_position": "first_line",
+        "molecular_condition": "EGFR sensitizing mutation (Ex19del / L858R)",
+        "histology": "non-squamous and squamous (NSCLC)",
+        "pd_l1": "not selected by PD-L1"
+      },
+      "primary_endpoint": "PFS (investigator-assessed)",
+      "regimen": "osimertinib + platinum-pemetrexed chemotherapy vs osimertinib monotherapy",
+      "sample_result": {
+        "endpoint": "hrOS",
+        "value": 0.77,
+        "value_type": "numeric",
+        "ci_level": "95%",
+        "ci_lower": 0.61,
+        "ci_upper": 0.96,
+        "p_value": 0.02,
+        "source": "pubmed:41104938"
+      }
+    },
+    {
+      "study_id": "NCT-example-squamous",
+      "aliases": ["HARMONi-3 (squamous cohort)"],
+      "sponsor": "Summit Therapeutics",
+      "phase": "III",
+      "status": "read_out",
+      "classification": {
+        "treatment_setting": "advanced_metastatic",
+        "treatment_position": "first_line",
+        "molecular_condition": "no actionable driver alteration required",
+        "histology": "squamous only cohort",
+        "pd_l1": "all-comer"
+      },
+      "primary_endpoint": "PFS",
+      "regimen": "ivonescimab + chemotherapy vs pembrolizumab + chemotherapy",
+      "sample_result": {
+        "endpoint": "hrPFS",
+        "value": 0.70,
+        "value_type": "numeric",
+        "median_pfs_months": "10.4 vs 6.4",
+        "source": "SEC Form 8-K, 2026-12-01"
+      }
+    }
+  ]
+}
