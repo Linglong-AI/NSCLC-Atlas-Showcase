@@ -1,0 +1,247 @@
+{
+  "_readme": "Slice sample from the NSCLC Atlas private evidence base: four first-line EGFR-mutant studies in the atlas's layered schema (study -> cohort -> arm -> analysis -> result). This is one population slice (molecular condition = EGFR, treatment position = first-line) of a 349-study atlas that also covers KRAS, ALK, MET, HER2, ROS1, RET and driver-negative populations. Internal curation notes and archive identifiers are removed; each result keeps a public source label. Values are as recorded in the atlas from the primary publications.",
+  "slice": {
+    "molecular_condition": "EGFR",
+    "treatment_position": "first-line",
+    "studies_in_sample": 4,
+    "egfr_cohorts_in_full_atlas": 143,
+    "egfr_studies_in_full_atlas": 118,
+    "atlas_as_of": "2026-12-03"
+  },
+  "studies": [
+    {
+      "study": {
+        "study_id": "NCT02296125",
+        "name": "FLAURA",
+        "sponsor": "AstraZeneca",
+        "phase": "III",
+        "status": "COMPLETED",
+        "enrollment": 674,
+        "primary_endpoint": "Median Progression Free Survival (PFS) (Months)"
+      },
+      "cohort": {
+        "cohort_id": "NCT02296125:global",
+        "label": "EGFR Ex19del/L858R, advanced, treatment-naive (global cohort)",
+        "stage": "advanced",
+        "gene": "EGFR",
+        "variant": "Ex19del / L858R",
+        "line": "1L",
+        "prior_tki": "naive",
+        "arms": [
+          {
+            "arm_id": "NCT02296125:global:osimertinib",
+            "label": "Osimertinib",
+            "role": "experimental",
+            "regimen": "Osimertinib"
+          },
+          {
+            "arm_id": "NCT02296125:global:soc",
+            "label": "Gefitinib or erlotinib",
+            "role": "control",
+            "regimen": "Gefitinib or erlotinib"
+          }
+        ],
+        "results": [
+          {
+            "endpoint": "hrPFS",
+            "value": 0.46,
+            "value_type": "numeric",
+            "ci_low": 0.37,
+            "ci_high": 0.57,
+            "ci_level": 95,
+            "p_value": "<0.0001",
+            "data_cutoff": "2017-06-12",
+            "source": "NEJM 2018 (PFS); NEJM 2020 (OS)",
+            "source_locator": "primary publication, efficacy results"
+          },
+          {
+            "endpoint": "hrOS",
+            "value": 0.799,
+            "value_type": "numeric",
+            "ci_low": 0.6409,
+            "ci_high": 0.9963,
+            "ci_level": 95,
+            "p_value": "0.0462",
+            "data_cutoff": null,
+            "source": "NEJM 2018 (PFS); NEJM 2020 (OS)",
+            "source_locator": "primary publication, efficacy results"
+          }
+        ]
+      }
+    },
+    {
+      "study": {
+        "study_id": "NCT04035486",
+        "name": "FLAURA2",
+        "sponsor": "AstraZeneca",
+        "phase": "III",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "enrollment": 587,
+        "primary_endpoint": "Adverse Events Graded by Common Terminology Criteria for Adverse Event v5 (Safety Run-In Treatment Arms Only)"
+      },
+      "cohort": {
+        "cohort_id": "NCT04035486:randomized",
+        "label": "EGFR Ex19del/L858R, advanced, treatment-naive (randomized component)",
+        "stage": "advanced",
+        "gene": "EGFR",
+        "variant": "Ex19del / L858R",
+        "line": "1L",
+        "prior_tki": "naive",
+        "arms": [
+          {
+            "arm_id": "NCT04035486:randomized:combination",
+            "label": "Osimertinib + platinum + pemetrexed",
+            "role": "experimental",
+            "regimen": "Osimertinib + platinum + pemetrexed"
+          },
+          {
+            "arm_id": "NCT04035486:randomized:osimertinib",
+            "label": "Osimertinib",
+            "role": "control",
+            "regimen": "Osimertinib"
+          }
+        ],
+        "results": [
+          {
+            "endpoint": "hrPFS",
+            "value": 0.62,
+            "value_type": "numeric",
+            "ci_low": 0.49,
+            "ci_high": 0.79,
+            "ci_level": 95,
+            "p_value": "<0.0001",
+            "data_cutoff": "2023-04-03",
+            "source": "NEJM 2023 (PFS); OS update 2025",
+            "source_locator": "primary publication, efficacy results"
+          },
+          {
+            "endpoint": "hrOS",
+            "value": 0.77,
+            "value_type": "numeric",
+            "ci_low": 0.61,
+            "ci_high": 0.96,
+            "ci_level": 95,
+            "p_value": "0.02",
+            "data_cutoff": null,
+            "source": "NEJM 2023 (PFS); OS update 2025",
+            "source_locator": "primary publication, efficacy results"
+          }
+        ]
+      }
+    },
+    {
+      "study": {
+        "study_id": "NCT04487080",
+        "name": "MARIPOSA",
+        "sponsor": "Janssen Research & Development, LLC",
+        "phase": "III",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "enrollment": 1074,
+        "primary_endpoint": "Progression-Free Survival (PFS) According to Response Evaluation Criteria in Solid Tumors (RECIST) Version 1.1 as Assessed by Blinded Independent Central Review (BICR)"
+      },
+      "cohort": {
+        "cohort_id": "NCT04487080:randomized",
+        "label": "EGFR Ex19del/L858R, advanced, treatment-naive (three-arm randomized)",
+        "stage": "advanced",
+        "gene": "EGFR",
+        "variant": "Ex19del / L858R",
+        "line": "1L",
+        "prior_tki": "naive",
+        "arms": [
+          {
+            "arm_id": "NCT04487080:randomized:combination",
+            "label": "Amivantamab + lazertinib",
+            "role": "experimental",
+            "regimen": "Amivantamab + lazertinib"
+          },
+          {
+            "arm_id": "NCT04487080:randomized:osimertinib",
+            "label": "Osimertinib",
+            "role": "control",
+            "regimen": "Osimertinib"
+          },
+          {
+            "arm_id": "NCT04487080:randomized:lazertinib",
+            "label": "Lazertinib",
+            "role": "experimental",
+            "regimen": "Lazertinib"
+          }
+        ],
+        "results": [
+          {
+            "endpoint": "hrPFS",
+            "value": 0.7,
+            "value_type": "numeric",
+            "ci_low": 0.58,
+            "ci_high": 0.85,
+            "ci_level": 95,
+            "p_value": "0.0002",
+            "data_cutoff": "2023-08-11",
+            "source": "NEJM 2024 (PFS); OS update 2025",
+            "source_locator": "primary publication, efficacy results"
+          },
+          {
+            "endpoint": "hrOS",
+            "value": 0.75,
+            "value_type": "numeric",
+            "ci_low": 0.61,
+            "ci_high": 0.92,
+            "ci_level": 95,
+            "p_value": "0.005",
+            "data_cutoff": null,
+            "source": "NEJM 2024 (PFS); OS update 2025",
+            "source_locator": "primary publication, efficacy results"
+          }
+        ]
+      }
+    },
+    {
+      "study": {
+        "study_id": "NCT04538664",
+        "name": "PAPILLON",
+        "sponsor": "Janssen Research & Development, LLC",
+        "phase": "III",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "enrollment": 308,
+        "primary_endpoint": "Progression-Free Survival (PFS) According to Response Evaluation Criteria in Solid Tumors (RECIST) Version 1.1 as Assessed by Blinded Independent Central Review (BICR)"
+      },
+      "cohort": {
+        "cohort_id": "NCT04538664:randomized",
+        "label": "EGFR exon 20 insertion, advanced, treatment-naive",
+        "stage": "advanced",
+        "gene": "EGFR",
+        "variant": "EGFR exon 20 insertion",
+        "line": "1L",
+        "prior_tki": "naive",
+        "arms": [
+          {
+            "arm_id": "NCT04538664:randomized:combination",
+            "label": "Amivantamab + carboplatin + pemetrexed",
+            "role": "experimental",
+            "regimen": "Amivantamab + carboplatin + pemetrexed"
+          },
+          {
+            "arm_id": "NCT04538664:randomized:chemotherapy",
+            "label": "Carboplatin + pemetrexed",
+            "role": "control",
+            "regimen": "Carboplatin + pemetrexed"
+          }
+        ],
+        "results": [
+          {
+            "endpoint": "hrPFS",
+            "value": 0.395,
+            "value_type": "numeric",
+            "ci_low": 0.296,
+            "ci_high": 0.528,
+            "ci_level": 95,
+            "p_value": "<0.0001",
+            "data_cutoff": "2023-05-03",
+            "source": "NEJM 2023",
+            "source_locator": "primary publication, efficacy results"
+          }
+        ]
+      }
+    }
+  ]
+}
