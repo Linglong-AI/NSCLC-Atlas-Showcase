@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSCLC Atlas — EGFR Demo Slice</title>
+<style>
+:root{--navy:#0b2a5b;--blue:#1f4e99;--blue2:#2b5ba8;--light:#eaf1fb;--pale:#f3f7fd;--grey:#667;--line:#d7e1f0}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#223;background:#fff}
+header{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:28px 20px}
+header h1{margin:0 0 6px;font-size:26px}header p{margin:4px 0;opacity:.92;max-width:900px;line-height:1.55}
+.banner{background:#fff4d6;border-bottom:1px solid #e8d48a;padding:10px 20px;font-size:14px;line-height:1.55}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;background:var(--pale);border:1px solid var(--line);border-radius:10px;padding:12px}
+.filters label{font-size:13px;color:var(--grey);display:flex;flex-direction:column;gap:4px}
+select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px}
+h2{color:var(--navy);margin:26px 0 10px;font-size:20px}
+.count{color:var(--grey);font-size:14px;margin:10px 2px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--light);color:var(--navy);text-align:left;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:var(--pale)}
+.tag{display:inline-block;background:var(--light);color:var(--blue);border-radius:10px;padding:1px 8px;font-size:12px;margin:1px 2px 1px 0}
+.rec{color:#137333;font-weight:600}.nores{color:#999}
+.toggle button{border:1px solid var(--blue);background:#fff;color:var(--blue);padding:6px 14px;border-radius:16px;cursor:pointer;margin-right:6px}
+.toggle button.on{background:var(--blue);color:#fff}
+svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;line-height:1.65;padding:16px 20px;max-width:1180px;margin:0 auto}
+@media(max-width:760px){table{font-size:12px}th,td{padding:5px}.hideS{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>NSCLC Atlas — Interactive Demo</h1>
+<p>A structured evidence atlas of NSCLC clinical research （临床研究证据看板）: every figure traceable to its primary source. This page runs the dashboard logic — five-dimension filtering, competitor comparison, hazard-ratio forest plot, development timeline — on a public demo slice.</p>
+</header>
+<div class="banner"><strong>Demo slice:</strong> 24 representative <strong>EGFR-mutant</strong> studies only. The full private atlas covers <strong>349 studies</strong> across EGFR, KRAS, ALK, MET, HER2, ROS1, RET and driver-negative populations, with 12,476 structured result records. Data as of <span id="asof">2026-12-03</span>.</div>
+<main>
+<h2>Filters <span style="font-size:14px;color:#667">（五维筛选）</span></h2>
+<div class="filters" id="filters"></div>
+<div class="count" id="count"></div>
+<h2>Studies <span style="font-size:14px;color:#667">（研究列表 / 竞品对比）</span></h2>
+<div style="overflow-x:auto"><table id="tbl"><thead><tr>
+<th>Study</th><th class="hideS">Sponsor</th><th>Phase</th><th>Status</th><th class="hideS">N</th>
+<th>Line / Variant</th><th>Key results (HR, 95% CI)</th></tr></thead><tbody></tbody></table></div>
+<h2>Hazard-ratio forest plot <span style="font-size:14px;color:#667">（森林图）</span></h2>
+<div class="toggle" id="eptoggle"></div>
+<div id="forest" style="margin-top:10px"></div>
+<h2>Development timeline <span style="font-size:14px;color:#667">（研发格局，简化版）</span></h2>
+<div id="timeline"></div>
+</main>
+<footer>
+<p><strong>About this demo.</strong> Variant groups are aggregated labels (e.g. several source labels for EGFR-sensitive mutations are grouped); the full atlas keeps the finer taxonomy. Hazard ratios are copied from structured result records, each traceable to a primary publication, conference presentation, or trial-registry record; source type is shown per result. Studies without HR results are single-arm, not yet read out, or still recruiting — shown as “not reported”, never imputed.</p>
+<p>Sources: public literature and trial registries (ClinicalTrials.gov). This is a research-methodology showcase, not medical advice and not a treatment recommendation.</p>
+</footer>
+<script>
+let DATA=[], endpoint='PFS';
+const FIELDS=[['line','Treatment line （治疗位置）'],['variantGroup','Variant group （分子条件）'],
+ ['phase','Phase （期别）'],['status','Status （状态）'],['hasResults','Has HR results （有结果）']];
+const sel={};
+function uniq(k){return [...new Set(DATA.map(s=>k==='hasResults'?(s.results.length?'Yes':'No'):s[k]))].sort()}
+function buildFilters(){
+  const box=document.getElementById('filters');
+  FIELDS.forEach(([k,label])=>{
+    const l=document.createElement('label');l.textContent=label;
+    const s=document.createElement('select');s.innerHTML='<option value="">All</option>'+
+      uniq(k).map(v=>`<option>${v}</option>`).join('');
+    s.onchange=()=>{sel[k]=s.value;render()};
+    l.appendChild(s);box.appendChild(l);
+  });
+  const tg=document.getElementById('eptoggle');
+  ['PFS','OS','DFS'].forEach(ep=>{
+    const b=document.createElement('button');b.textContent=ep;
+    if(ep===endpoint)b.className='on';
+    b.onclick=()=>{endpoint=ep;[...tg.children].forEach(x=>x.className=x.textContent===ep?'on':'');forest(filtered())};
+    tg.appendChild(b);
+  });
+}
+function filtered(){return DATA.filter(s=>FIELDS.every(([k])=>{
+  if(!sel[k])return true;
+  return (k==='hasResults'?(s.results.length?'Yes':'No'):s[k])===sel[k]}))}
+function fmt(r){return `${r.endpoint} HR ${(+r.hr).toFixed(2)} (${(+r.ciLow).toFixed(2)}–${(+r.ciHigh).toFixed(2)})`+
+  (r.p?`, p=${r.p}`:'')+` · ${r.sourceType}`}
+function render(){
+  const rows=filtered();
+  document.getElementById('count').textContent=`Showing ${rows.length} of ${DATA.length} demo studies`;
+  document.querySelector('#tbl tbody').innerHTML=rows.map(s=>`<tr>
+    <td><strong>${s.name}</strong><br><small>${s.nct||''}</small></td>
+    <td class="hideS">${s.sponsor}</td><td>${s.phase}</td>
+    <td class="${s.status==='RECRUITING'?'rec':''}">${s.status.replaceAll('_',' ')}</td>
+    <td class="hideS">${s.enrollment??'—'}</td>
+    <td><span class="tag">${s.line}</span><span class="tag">${s.variantGroup}</span><br><small>${s.setting}</small></td>
+    <td>${s.results.length?s.results.map(r=>fmt(r)+(r.comparison?`<br><small>${r.comparison}</small>`:'')).join('<br>'):'<span class="nores">not reported</span>'}</td></tr>`).join('');
+  forest(rows); timeline(rows);
+}
+function forest(rows){
+  const pts=rows.flatMap(s=>s.results.filter(r=>r.endpoint===endpoint).map(r=>({name:s.name,...r})))
+                .sort((a,b)=>a.hr-b.hr);
+  const W=1120,rowH=30,H=Math.max(90,pts.length*rowH+56),x0=210,x1=880;
+  const lo=Math.log(0.1),hi=Math.log(2.0),X=v=>x0+(Math.log(v)-lo)/(hi-lo)*(x1-x0);
+  let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${endpoint} forest plot">`;
+  [0.1,0.2,0.5,1,2].forEach(v=>{g+=`<line x1="${X(v)}" y1="34" x2="${X(v)}" y2="${H-24}" stroke="${v===1?'#c0392b':'#d7e1f0'}" stroke-dasharray="${v===1?'':'3 3'}"/><text x="${X(v)}" y="24" text-anchor="middle" font-size="12" fill="#667">${v}</text>`});
+  g+=`<text x="${x0}" y="${H-6}" font-size="12" fill="#137333">← favours experimental</text><text x="${x1}" y="${H-6}" text-anchor="end" font-size="12" fill="#999">favours control →</text>`;
+  if(!pts.length)g+=`<text x="20" y="60" font-size="14" fill="#999">No ${endpoint} hazard ratios in the current filter.</text>`;
+  pts.forEach((p,i)=>{const y=52+i*rowH;
+    g+=`<text x="8" y="${y+4}" font-size="13" font-weight="600" fill="#0b2a5b">${p.name}</text>
+    <line x1="${X(p.ciLow)}" y1="${y}" x2="${X(p.ciHigh)}" y2="${y}" stroke="#2b5ba8" stroke-width="2"/>
+    <circle cx="${X(p.hr)}" cy="${y}" r="4.5" fill="#1f4e99"/>
+    <text x="${x1+14}" y="${y+4}" font-size="12.5" fill="#223">${(+p.hr).toFixed(2)} (${(+p.ciLow).toFixed(2)}–${(+p.ciHigh).toFixed(2)}) · ${p.sourceType}</text>`});
+  document.getElementById('forest').innerHTML=g+'</svg>';
+}
+function timeline(rows){
+  const items=rows.filter(s=>s.startDate).sort((a,b)=>a.startDate<b.startDate?-1:1);
+  const W=1120,rowH=24,H=items.length*rowH+50,x0=210,x1=1060;
+  const years=items.flatMap(s=>[+s.startDate.slice(0,4),+(s.primaryCompletionDate||s.startDate).slice(0,4)]);
+  const yMin=Math.min(...years),yMax=Math.max(...years)+1,X=y=>x0+(y-yMin)/(yMax-yMin)*(x1-x0);
+  let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="development timeline">`;
+  for(let y=yMin;y<=yMax;y+=2)g+=`<line x1="${X(y)}" y1="26" x2="${X(y)}" y2="${H-18}" stroke="#d7e1f0" stroke-dasharray="3 3"/><text x="${X(y)}" y="18" text-anchor="middle" font-size="12" fill="#667">${y}</text>`;
+  items.forEach((s,i)=>{const y=38+i*rowH,a=+s.startDate.slice(0,4)+(+s.startDate.slice(5,7)-1)/12,
+    b=s.primaryCompletionDate?+s.primaryCompletionDate.slice(0,4)+((+s.primaryCompletionDate.slice(5,7)||1)-1)/12:a+1;
+    g+=`<text x="8" y="${y+4}" font-size="12.5" font-weight="600" fill="#0b2a5b">${s.name}</text>
+    <rect x="${X(a)}" y="${y-6}" width="${Math.max(6,X(b)-X(a))}" height="12" rx="6" fill="${s.status==='RECRUITING'?'#2e9e5b':'#2b5ba8'}" opacity="0.85"/>
+    <text x="${X(b)+8}" y="${y+4}" font-size="11.5" fill="#667">${s.status.replaceAll('_',' ')}</text>`});
+  document.getElementById('timeline').innerHTML=g+'</svg>';
+}
+fetch('data.json').then(r=>r.json()).then(d=>{
+  DATA=d.studies;document.getElementById('asof').textContent=d.atlasAsOf;
+  buildFilters();render();
+}).catch(e=>{document.getElementById('count').textContent=
+  'Could not load data.json — serve this folder over HTTP (e.g. GitHub Pages) rather than file://.'});
+</script>
+</body>
+</html>
