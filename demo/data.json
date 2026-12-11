@@ -1,0 +1,661 @@
+{
+  "_readme": "Demo slice: 24 representative EGFR-mutant NSCLC studies extracted from NSCLC Atlas (full atlas: 349 studies). Public fields only; hazard ratios copied verbatim from structured result records traceable to primary sources.",
+  "atlasAsOf": "2026-12-03",
+  "studies": [
+    {
+      "name": "FLAURA",
+      "nct": "NCT02296125",
+      "sponsor": "AstraZeneca",
+      "phase": "III",
+      "status": "COMPLETED",
+      "enrollment": 674,
+      "setting": "Advanced, first-line",
+      "line": "1L",
+      "variantGroup": "Common (Ex19del/L858R)",
+      "population": "EGFR-mutant NSCLC · Advanced, first-line",
+      "startDate": "2014-12-03",
+      "primaryCompletionDate": "2017-06-19",
+      "results": [
+        {
+          "endpoint": "PFS",
+          "hr": 0.46,
+          "ciLow": 0.37,
+          "ciHigh": 0.57,
+          "p": "<0.0001",
+          "comparison": "Osimertinib vs Gefitinib or erlotinib",
+          "sourceType": "Regulatory document 2017"
+        },
+        {
+          "endpoint": "OS",
+          "hr": 0.799,
+          "ciLow": 0.6409,
+          "ciHigh": 0.9963,
+          "p": "0.0462",
+          "comparison": "Osimertinib vs Gefitinib or erlotinib",
+          "sourceType": "ClinicalTrials.gov 2026"
+        }
+      ]
+    },
+    {
+      "name": "FLAURA2",
+      "nct": "NCT04035486",
+      "sponsor": "AstraZeneca",
+      "phase": "III",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "enrollment": 587,
+      "setting": "Advanced, first-line",
+      "line": "1L",
+      "variantGroup": "Common (Ex19del/L858R)",
+      "population": "EGFR-mutant NSCLC · Advanced, first-line",
+      "startDate": "2019-07-02",
+      "primaryCompletionDate": "2023-04-03",
+      "results": [
+        {
+          "endpoint": "PFS",
+          "hr": 0.62,
+          "ciLow": 0.49,
+          "ciHigh": 0.79,
+          "p": "<0.0001",
+          "comparison": "Osimertinib + platinum + pemetrexed vs Osimertinib",
+          "sourceType": "ClinicalTrials.gov 2023"
+        },
+        {
+          "endpoint": "OS",
+          "hr": 0.77,
+          "ciLow": 0.61,
+          "ciHigh": 0.96,
+          "p": "0.02",
+          "comparison": "Osimertinib + platinum + pemetrexed vs Osimertinib",
+          "sourceType": "Journal publication 2025"
+        }
+      ]
+    },
+    {
+      "name": "MARIPOSA",
+      "nct": "NCT04487080",
+      "sponsor": "Janssen Research & Development, LLC",
+      "phase": "III",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "enrollment": 1074,
+      "setting": "Advanced, first-line",
+      "line": "1L",
+      "variantGroup": "Common (Ex19del/L858R)",
+      "population": "EGFR-mutant NSCLC · Advanced, first-line",
+      "startDate": "2020-09-30",
+      "primaryCompletionDate": "2023-08-11",
+      "results": [
+        {
+          "endpoint": "PFS",
+          "hr": 0.7,
+          "ciLow": 0.58,
+          "ciHigh": 0.85,
+          "p": "0.0002",
+          "comparison": "Amivantamab + lazertinib vs Osimertinib",
+          "sourceType": "ClinicalTrials.gov 2024"
+        },
+        {
+          "endpoint": "OS",
+          "hr": 0.75,
+          "ciLow": 0.61,
+          "ciHigh": 0.92,
+          "p": "0.005",
+          "comparison": "Amivantamab + lazertinib vs Osimertinib",
+          "sourceType": "Journal publication 2025"
+        }
+      ]
+    },
+    {
+      "name": "AENEAS",
+      "nct": "NCT03849768",
+      "sponsor": "Jiangsu Hansoh Pharmaceutical Co., Ltd.",
+      "phase": "III",
+      "status": "UNKNOWN",
+      "enrollment": 429,
+      "setting": "Advanced, first-line",
+      "line": "1L",
+      "variantGroup": "Common (Ex19del/L858R)",
+      "population": "EGFR-mutant NSCLC · Advanced, first-line",
+      "startDate": "2019-02-01",
+      "primaryCompletionDate": "2021-01-15",
+      "results": [
+        {
+          "endpoint": "PFS",
+          "hr": 0.46,
+          "ciLow": 0.36,
+          "ciHigh": 0.6,
+          "p": "<0.0001",
+          "comparison": "HS-10296 (aumolertinib) vs Gefitinib",
+          "sourceType": "Journal publication 2022"
+        }
+      ]
+    },
+    {
+      "name": "RELAY",
+      "nct": "NCT02411448",
+      "sponsor": "Eli Lilly and Company",
+      "phase": "III",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "enrollment": 545,
+      "setting": "Advanced, first-line",
+      "line": "1L",
+      "variantGroup": "Common (Ex19del/L858R)",
+      "population": "EGFR-mutant NSCLC · Advanced, first-line",
+      "startDate": "2015-05-06",
+      "primaryCompletionDate": "2019-01-23",
+      "results": [
+        {
+          "endpoint": "PFS",
+          "hr": 0.66,
+          "ciLow": 0.53,
+          "ciHigh": 0.83,
+          "p": "0.0002",
+          "comparison": "Ramucirumab + erlotinib vs Placebo + erlotinib",
+          "sourceType": "Journal publication 2024"
+        },
+        {
+          "endpoint": "OS",
+          "hr": 0.98,
+          "ciLow": 0.78,
+          "ciHigh": 1.24,
+          "p": "0.864",
+          "comparison": "Ramucirumab + erlotinib vs Placebo + erlotinib",
+          "sourceType": "Journal publication 2024"
+        }
+      ]
+    },
+    {
+      "name": "ARCHER 1050",
+      "nct": "NCT01774721",
+      "sponsor": "Pfizer",
+      "phase": "III",
+      "status": "COMPLETED",
+      "enrollment": 452,
+      "setting": "Advanced, first-line",
+      "line": "1L",
+      "variantGroup": "Common (Ex19del/L858R)",
+      "population": "EGFR-mutant NSCLC · Advanced, first-line",
+      "startDate": "2013-05-09",
+      "primaryCompletionDate": "2016-07-29",
+      "results": [
+        {
+          "endpoint": "PFS",
+          "hr": 0.589,
+          "ciLow": 0.469,
+          "ciHigh": 0.739,
+          "p": "<0.0001",
+          "comparison": "Dacomitinib (PF-00299804) vs gefitinib",
+          "sourceType": "ClinicalTrials.gov 2018"
+        },
+        {
+          "endpoint": "OS",
+          "hr": 0.748,
+          "ciLow": 0.591,
+          "ciHigh": 0.947,
+          "p": "0.0077",
+          "comparison": "Dacomitinib (PF-00299804) vs gefitinib",
+          "sourceType": "ClinicalTrials.gov 2020"
+        }
+      ]
+    },
+    {
+      "name": "FURLONG",
+      "nct": "NCT03787992",
+      "sponsor": "Allist Pharmaceuticals, Inc.",
+      "phase": "III",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "enrollment": 358,
+      "setting": "Advanced, first-line",
+      "line": "1L",
+      "variantGroup": "Common (Ex19del/L858R)",
+      "population": "EGFR-mutant NSCLC · Advanced, first-line",
+      "startDate": "2019-05-30",
+      "primaryCompletionDate": "2021-09-15",
+      "results": [
+        {
+          "endpoint": "PFS",
+          "hr": 0.44,
+          "ciLow": 0.34,
+          "ciHigh": 0.58,
+          "p": "<0.0001",
+          "comparison": "Furmonertinib 80 mg QD vs Gefitinib 250 mg QD",
+          "sourceType": "Journal publication 2022"
+        },
+        {
+          "endpoint": "OS",
+          "hr": 0.94,
+          "ciLow": 0.65,
+          "ciHigh": 1.36,
+          "p": "0.74",
+          "comparison": "Furmonertinib 80 mg QD vs Gefitinib 250 mg QD",
+          "sourceType": "Journal publication 2022"
+        }
+      ]
+    },
+    {
+      "name": "PAPILLON",
+      "nct": "NCT04538664",
+      "sponsor": "Janssen Research & Development, LLC",
+      "phase": "III",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "enrollment": 308,
+      "setting": "Advanced, first-line (exon 20 insertion)",
+      "line": "1L",
+      "variantGroup": "Exon 20 insertion",
+      "population": "EGFR-mutant NSCLC · Advanced, first-line (exon 20 insertion)",
+      "startDate": "2020-10-13",
+      "primaryCompletionDate": "2023-05-03",
+      "results": [
+        {
+          "endpoint": "PFS",
+          "hr": 0.395,
+          "ciLow": 0.296,
+          "ciHigh": 0.528,
+          "p": "<0.0001",
+          "comparison": "Amivantamab + carboplatin + pemetrexed vs Carboplatin + pemetrexed",
+          "sourceType": "ClinicalTrials.gov 2023"
+        },
+        {
+          "endpoint": "OS",
+          "hr": 0.87,
+          "ciLow": 0.66,
+          "ciHigh": 1.14,
+          "p": "0.307",
+          "comparison": "Amivantamab + carboplatin + pemetrexed vs Carboplatin + pemetrexed",
+          "sourceType": "WCLC 2026"
+        }
+      ]
+    },
+    {
+      "name": "WU-KONG28",
+      "nct": "NCT05668988",
+      "sponsor": "Dizal Pharmaceuticals",
+      "phase": "III",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "enrollment": 324,
+      "setting": "Advanced, first-line (exon 20 insertion)",
+      "line": "1L",
+      "variantGroup": "Exon 20 insertion",
+      "population": "EGFR-mutant NSCLC · Advanced, first-line (exon 20 insertion)",
+      "startDate": "2022-12-13",
+      "primaryCompletionDate": "2026-01-16",
+      "results": [
+        {
+          "endpoint": "PFS",
+          "hr": 0.65,
+          "ciLow": 0.5,
+          "ciHigh": 0.85,
+          "p": "<0.001",
+          "comparison": "Sunvozertinib vs Carboplatin + pemetrexed",
+          "sourceType": "Journal publication 2026"
+        },
+        {
+          "endpoint": "OS",
+          "hr": 0.99,
+          "ciLow": 0.7,
+          "ciHigh": 1.4,
+          "p": ".48",
+          "comparison": "Sunvozertinib vs Carboplatin + pemetrexed",
+          "sourceType": "Journal publication 2026"
+        }
+      ]
+    },
+    {
+      "name": "MARIPOSA-2",
+      "nct": "NCT04988295",
+      "sponsor": "Janssen Research & Development, LLC",
+      "phase": "III",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "enrollment": 776,
+      "setting": "Advanced, post-osimertinib",
+      "line": "2L+",
+      "variantGroup": "Common (Ex19del/L858R)",
+      "population": "EGFR-mutant NSCLC · Advanced, post-osimertinib",
+      "startDate": "2021-11-17",
+      "primaryCompletionDate": "2023-07-10",
+      "results": [
+        {
+          "endpoint": "PFS",
+          "hr": 0.44,
+          "ciLow": 0.35,
+          "ciHigh": 0.56,
+          "p": "<0.0001",
+          "comparison": "Lazertinib + amivantamab + carboplatin + pemetrexed (LACP/ACP-L) vs Carboplatin + pemetrexed",
+          "sourceType": "ClinicalTrials.gov 2023"
+        },
+        {
+          "endpoint": "OS",
+          "hr": 0.73,
+          "ciLow": 0.54,
+          "ciHigh": 0.99,
+          "p": "0.039",
+          "comparison": "Amivantamab + carboplatin + pemetrexed vs Carboplatin + pemetrexed",
+          "sourceType": "Journal publication 2024"
+        }
+      ]
+    },
+    {
+      "name": "HERTHENA-Lung01",
+      "nct": "NCT04619004",
+      "sponsor": "Daiichi Sankyo",
+      "phase": "II",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "enrollment": 277,
+      "setting": "Advanced, post-TKI",
+      "line": "2L+",
+      "variantGroup": "Common (Ex19del/L858R)",
+      "population": "EGFR-mutant NSCLC · Advanced, post-TKI",
+      "startDate": "2021-02-02",
+      "primaryCompletionDate": "2022-11-21",
+      "results": []
+    },
+    {
+      "name": "SACHI",
+      "nct": "NCT05015608",
+      "sponsor": "Hutchison Medipharma Limited",
+      "phase": "III",
+      "status": "COMPLETED",
+      "enrollment": 216,
+      "setting": "Advanced, post-TKI",
+      "line": "2L+",
+      "variantGroup": "EGFR-sensitive (other labels)",
+      "population": "EGFR-mutant NSCLC · Advanced, post-TKI",
+      "startDate": "2021-11-22",
+      "primaryCompletionDate": "2025-08-22",
+      "results": [
+        {
+          "endpoint": "PFS",
+          "hr": 0.34,
+          "ciLow": 0.23,
+          "ciHigh": 0.49,
+          "p": "<0.0001",
+          "comparison": "Savolitinib + osimertinib vs Pemetrexed + platinum",
+          "sourceType": "Lancet 2026"
+        },
+        {
+          "endpoint": "OS",
+          "hr": 0.84,
+          "ciLow": 0.55,
+          "ciHigh": 1.29,
+          "p": null,
+          "comparison": "Savolitinib + osimertinib vs Pemetrexed + platinum",
+          "sourceType": "Lancet 2026"
+        }
+      ]
+    },
+    {
+      "name": "HARMONi-A",
+      "nct": "NCT05184712",
+      "sponsor": "Akeso",
+      "phase": "III",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "enrollment": 322,
+      "setting": "Advanced, post-TKI",
+      "line": "2L+",
+      "variantGroup": "EGFR-sensitive (other labels)",
+      "population": "EGFR-mutant NSCLC · Advanced, post-TKI",
+      "startDate": "2022-01-25",
+      "primaryCompletionDate": "2023-03-10",
+      "results": [
+        {
+          "endpoint": "PFS",
+          "hr": 0.46,
+          "ciLow": 0.34,
+          "ciHigh": 0.62,
+          "p": "<0.001",
+          "comparison": "Ivonescimab (SMT112 or AK112) in combination with Pemetrexed and Carboplatin vs Placebo in combination with Pemetrexed and Carboplatin",
+          "sourceType": "Journal publication 2024"
+        },
+        {
+          "endpoint": "OS",
+          "hr": 0.72,
+          "ciLow": 0.48,
+          "ciHigh": 1.09,
+          "p": null,
+          "comparison": "Ivonescimab (SMT112 or AK112) in combination with Pemetrexed and Carboplatin vs Placebo in combination with Pemetrexed and Carboplatin",
+          "sourceType": "ASCO"
+        }
+      ]
+    },
+    {
+      "name": "COMPEL",
+      "nct": "NCT04765059",
+      "sponsor": "AstraZeneca",
+      "phase": "III",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "enrollment": 98,
+      "setting": "Advanced, post-TKI",
+      "line": "2L",
+      "variantGroup": "Common (Ex19del/L858R)",
+      "population": "EGFR-mutant NSCLC · Advanced, post-TKI",
+      "startDate": "2021-09-12",
+      "primaryCompletionDate": "2024-10-28",
+      "results": [
+        {
+          "endpoint": "PFS",
+          "hr": 0.43,
+          "ciLow": 0.27,
+          "ciHigh": 0.7,
+          "p": null,
+          "comparison": "Osimertinib + platinum + pemetrexed vs Placebo + platinum + pemetrexed",
+          "sourceType": "ClinicalTrials.gov 2025"
+        },
+        {
+          "endpoint": "OS",
+          "hr": 0.71,
+          "ciLow": 0.42,
+          "ciHigh": 1.23,
+          "p": null,
+          "comparison": "Osimertinib + platinum + pemetrexed vs Placebo + platinum + pemetrexed",
+          "sourceType": "ClinicalTrials.gov 2025"
+        }
+      ]
+    },
+    {
+      "name": "EVOKE-01",
+      "nct": "NCT05089734",
+      "sponsor": "Gilead Sciences",
+      "phase": "III",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "enrollment": 603,
+      "setting": "Advanced, post-TKI",
+      "line": "2L+",
+      "variantGroup": "Not specified",
+      "population": "EGFR-mutant NSCLC · Advanced, post-TKI",
+      "startDate": "2021-11-17",
+      "primaryCompletionDate": "2023-11-29",
+      "results": [
+        {
+          "endpoint": "PFS",
+          "hr": 0.92,
+          "ciLow": 0.77,
+          "ciHigh": 1.11,
+          "p": null,
+          "comparison": "Sacituzumab govitecan 10 mg/kg IV D1,D8 Q3W vs Docetaxel 75 mg/m² IV D1 Q3W",
+          "sourceType": "JCO 2024"
+        },
+        {
+          "endpoint": "OS",
+          "hr": 0.84,
+          "ciLow": 0.68,
+          "ciHigh": 1.04,
+          "p": "单侧0.0534",
+          "comparison": "Sacituzumab govitecan 10 mg/kg IV D1,D8 Q3W vs Docetaxel 75 mg/m² IV D1 Q3W",
+          "sourceType": "JCO 2024"
+        }
+      ]
+    },
+    {
+      "name": "ADAURA",
+      "nct": "NCT02511106",
+      "sponsor": "AstraZeneca",
+      "phase": "III",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "enrollment": 682,
+      "setting": "Perioperative / consolidation",
+      "line": "Perioperative / consolidation",
+      "variantGroup": "Common (Ex19del/L858R)",
+      "population": "EGFR-mutant NSCLC · Perioperative / consolidation",
+      "startDate": "2015-10-21",
+      "primaryCompletionDate": "2022-04-11",
+      "results": [
+        {
+          "endpoint": "DFS",
+          "hr": 0.27,
+          "ciLow": 0.21,
+          "ciHigh": 0.34,
+          "p": null,
+          "comparison": "Osimertinib 80 mg QD，术后辅助最长3年 vs Placebo QD，术后辅助最长3年",
+          "sourceType": "JCO 2023"
+        },
+        {
+          "endpoint": "OS",
+          "hr": 0.49,
+          "ciLow": 0.33,
+          "ciHigh": 0.73,
+          "p": "<0.001",
+          "comparison": "Osimertinib 80 mg QD，术后辅助最长3年 vs Placebo QD，术后辅助最长3年",
+          "sourceType": "NEJM 2023"
+        }
+      ]
+    },
+    {
+      "name": "EVIDENCE",
+      "nct": "NCT02448797",
+      "sponsor": "Betta Pharmaceuticals Co., Ltd.",
+      "phase": "III",
+      "status": "UNKNOWN",
+      "enrollment": 320,
+      "setting": "Perioperative / consolidation",
+      "line": "Perioperative / consolidation",
+      "variantGroup": "Common (Ex19del/L858R)",
+      "population": "EGFR-mutant NSCLC · Perioperative / consolidation",
+      "startDate": "2015-06-08",
+      "primaryCompletionDate": "2022-06-30",
+      "results": []
+    },
+    {
+      "name": "LAURA",
+      "nct": "NCT03521154",
+      "sponsor": "AstraZeneca",
+      "phase": "III",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "enrollment": 216,
+      "setting": "Perioperative / consolidation",
+      "line": "Perioperative / consolidation",
+      "variantGroup": "Common (Ex19del/L858R)",
+      "population": "EGFR-mutant NSCLC · Perioperative / consolidation",
+      "startDate": "2018-07-19",
+      "primaryCompletionDate": "2024-01-05",
+      "results": [
+        {
+          "endpoint": "PFS",
+          "hr": 0.16,
+          "ciLow": 0.1,
+          "ciHigh": 0.24,
+          "p": "<0.001",
+          "comparison": "奥希替尼80mg每日 vs 安慰剂每日",
+          "sourceType": "NEJM 2024"
+        },
+        {
+          "endpoint": "OS",
+          "hr": 0.81,
+          "ciLow": 0.42,
+          "ciHigh": 1.56,
+          "p": "0.530",
+          "comparison": "奥希替尼80mg每日 vs 安慰剂每日",
+          "sourceType": "NEJM 2024"
+        }
+      ]
+    },
+    {
+      "name": "TROPION-Lung14",
+      "nct": "NCT06350097",
+      "sponsor": "AstraZeneca",
+      "phase": "III",
+      "status": "RECRUITING",
+      "enrollment": 582,
+      "setting": "Pipeline (recruiting)",
+      "line": "1L",
+      "variantGroup": "Common (Ex19del/L858R)",
+      "population": "EGFR-mutant NSCLC · Pipeline (recruiting)",
+      "startDate": "2024-04-29",
+      "primaryCompletionDate": "2028-03-21",
+      "results": []
+    },
+    {
+      "name": "HS-20117-301",
+      "nct": "NCT06417008",
+      "sponsor": "Hansoh BioMedical R&D Company",
+      "phase": "II/III",
+      "status": "RECRUITING",
+      "enrollment": 1080,
+      "setting": "Pipeline (recruiting)",
+      "line": "1L",
+      "variantGroup": "EGFR-sensitive (other labels)",
+      "population": "EGFR-mutant NSCLC · Pipeline (recruiting)",
+      "startDate": "2024-05-28",
+      "primaryCompletionDate": "2026-06-01",
+      "results": []
+    },
+    {
+      "name": "BL-B01D1-308",
+      "nct": "NCT06838273",
+      "sponsor": "Sichuan Baili Pharmaceutical Co., Ltd.",
+      "phase": "III",
+      "status": "RECRUITING",
+      "enrollment": 720,
+      "setting": "Pipeline (recruiting)",
+      "line": "1L",
+      "variantGroup": "EGFR-sensitive (other labels)",
+      "population": "EGFR-mutant NSCLC · Pipeline (recruiting)",
+      "startDate": "2025-02-24",
+      "primaryCompletionDate": "2028-12",
+      "results": []
+    },
+    {
+      "name": "SYS6010-011",
+      "nct": "NCT06927986",
+      "sponsor": "CSPC Megalith Biopharmaceutical Co.,Ltd.",
+      "phase": "III",
+      "status": "RECRUITING",
+      "enrollment": 380,
+      "setting": "Pipeline (recruiting)",
+      "line": "2L+",
+      "variantGroup": "EGFR-sensitive (other labels)",
+      "population": "EGFR-mutant NSCLC · Pipeline (recruiting)",
+      "startDate": "2025-03-30",
+      "primaryCompletionDate": "2026-07-30",
+      "results": []
+    },
+    {
+      "name": "ALPACCA",
+      "nct": "NCT07185997",
+      "sponsor": "ArriVent BioPharma, Inc.",
+      "phase": "III",
+      "status": "RECRUITING",
+      "enrollment": 480,
+      "setting": "Pipeline (recruiting)",
+      "line": "1L",
+      "variantGroup": "Uncommon / PACC",
+      "population": "EGFR-mutant NSCLC · Pipeline (recruiting)",
+      "startDate": "2025-12-17",
+      "primaryCompletionDate": "2029-02",
+      "results": []
+    },
+    {
+      "name": "SOLARA / BH-30643",
+      "nct": "NCT06706076",
+      "sponsor": "BlossomHill Therapeutics",
+      "phase": "I/II",
+      "status": "RECRUITING",
+      "enrollment": 675,
+      "setting": "Pipeline (recruiting)",
+      "line": "2L+",
+      "variantGroup": "C797S (resistance)",
+      "population": "EGFR-mutant NSCLC · Pipeline (recruiting)",
+      "startDate": "2025-01-09",
+      "primaryCompletionDate": "2029-01-31",
+      "results": []
+    }
+  ]
+}
